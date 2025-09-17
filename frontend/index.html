@@ -1,0 +1,55 @@
+<!-- frontend/index.html -->
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>BeatFit AI</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body { font-family: Inter, system-ui, Arial; margin: 18px; background:#0f1724; color:#e6eef8; }
+    .card { background:#0b1220; padding:18px; border-radius:12px; box-shadow: 0 6px 18px rgba(0,0,0,0.6);}
+    button { padding:10px 14px; border-radius:8px; background:#2563eb; color:white; border:none; cursor:pointer;}
+    .controls { display:flex; gap:12px; margin-bottom:12px;}
+    .metrics { display:flex; gap:18px; margin-top:12px;}
+    .metric { background:#071022; padding:12px 16px; border-radius:8px; min-width:120px; text-align:center; }
+    .small { color:#9fb0d7; font-size:0.9rem; }
+    #log { height:120px; overflow:auto; background:#051226; padding:8px; border-radius:8px; margin-top:12px; font-size:0.85rem; color:#9fb0d7; }
+    a { color:#8bd3ff; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>BeatFit AI — demo</h1>
+    <div class="controls">
+      <button id="startBtn">Start mic</button>
+      <button id="stopBtn" disabled>Stop mic</button>
+      <input type="file" id="fileInput" accept="audio/*" />
+      <button id="downloadMidi" style="display:none">Download Generated MIDI</button>
+    </div>
+
+    <div>
+      <audio id="audioPlayer" controls style="width:100%; margin-top:8px;"></audio>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="small">BPM</div>
+        <div id="bpm" style="font-size:1.4rem">—</div>
+      </div>
+      <div class="metric">
+        <div class="small">Intensity (RMS)</div>
+        <div id="rms" style="font-size:1.4rem">—</div>
+      </div>
+      <div class="metric">
+        <div class="small">Pattern</div>
+        <div id="pattern" style="font-size:1.2rem">—</div>
+      </div>
+    </div>
+
+    <div id="log"></div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

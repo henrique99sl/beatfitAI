@@ -1,0 +1,15 @@
+Flask==2.3.2
+flask-socketio==5.3.3
+python-socketio==5.8.0
+eventlet==0.33.3
+numpy==1.24.3
+scipy==1.11.0
+librosa==0.10.0
+soundfile==0.12.1
+tensorflow==2.13.0
+note-seq==0.0.5
+mido==1.2.10
+python-rtmidi==1.5.0
+pretty_midi==0.2.9
+pydub==0.25.1
+numba==0.57.1
